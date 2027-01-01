@@ -7,7 +7,7 @@ workflows:
       - name: Prepare iPhone build
         script: 'command -v cmake && (command -v xcodegen || brew install xcodegen) && command -v xcodegen && xcodebuild -downloadComponent MetalToolchain && xcrun --sdk iphoneos metal --version && ./setup phone'
       - name: Build unsigned app
-        script: 'xcodebuild -project ios/superdream.xcodeproj -scheme superdream-classic -configuration Release -destination "generic/platform=iOS" -derivedDataPath "$CM_BUILD_DIR/derived" COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO build'
+        script: 'xcodebuild -project ios/superdream.xcodeproj -scheme superdream -configuration Release -destination "generic/platform=iOS" -derivedDataPath "$CM_BUILD_DIR/derived" COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO build'
       - name: Package unsigned IPA
         script: 'set -- "$CM_BUILD_DIR"/derived/Build/Products/Release-iphoneos/*.app; test -d "$1" && mkdir -p Payload && ditto "$1" "Payload/$(basename "$1")" && ditto -c -k --sequesterRsrc --keepParent Payload superdream-unsigned.ipa'
     artifacts:
